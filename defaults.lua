@@ -124,8 +124,10 @@ return {
         clock = "%H:%M", -- strftime format; "" hides the clock
     },
 
-    -- Lua files of your own that add keys, modes and bar items (the format is
-    -- at the top of extensions.lua), e.g. { "~/.config/kazrc/music.lua" }
+    -- plugins: Lua files of your own that add keys, modes and bar items (the
+    -- format is at the top of extensions.lua). Those in
+    -- ~/.config/kazrc/wezterm-plugins/ load by themselves; list files kept
+    -- elsewhere here, e.g. { "~/projects/my-plugin.lua" }
     extensions = {},
 
     updates = {

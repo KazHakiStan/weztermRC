@@ -1,6 +1,11 @@
--- Extensions: Lua files of your own that add keys, modes and bar items,
--- listed in ~/.config/kazrc/wezterm.lua:
---   extensions = { "~/.config/kazrc/music.lua" },
+-- Extensions (plugins): Lua files of your own that add keys, modes and bar
+-- items. Every file in ~/.config/kazrc/wezterm-plugins/ is loaded by itself,
+-- in name order: `<name>.lua`, or a folder `<name>/init.lua` (its other files
+-- are its own business). Files kept elsewhere are listed in
+-- ~/.config/kazrc/wezterm.lua:
+--   extensions = { "~/somewhere/else.lua" },
+-- A new file in the folder is picked up on the next reload (Ctrl+Shift+R, or
+-- saving any watched file).
 -- Each file returns a table; every field is optional:
 --   section     cheat sheet section of its keys (default: the file name)
 --   keys        function(ctx) -> key specs like keymaps.lua's
@@ -30,15 +35,39 @@ local ctx = {
 local list
 local failed = {} -- extension name -> already reported a runtime error
 
+local PLUGINS_DIR = kazrc.dir .. "/wezterm-plugins"
+
 local function name_of(path)
+    path = path:gsub("[/\\]init%.lua$", "")
     return (path:match("([^/\\]+)$") or path):gsub("%.lua$", "")
+end
+
+-- the folder's plugins, sorted by name, then the listed ones
+local function files()
+    local found = {}
+    for _, pattern in ipairs({ PLUGINS_DIR .. "/*.lua", PLUGINS_DIR .. "/*/init.lua" }) do
+        local ok, list = pcall(wezterm.glob, pattern)
+        if ok then
+            for _, f in ipairs(list) do found[#found + 1] = (f:gsub("\\", "/")) end
+        end
+    end
+    table.sort(found, function(a, b) return name_of(a) < name_of(b) end)
+    local seen, out = {}, {}
+    local function add(f)
+        if not seen[f] then
+            seen[f] = true
+            out[#out + 1] = f
+        end
+    end
+    for _, f in ipairs(found) do add(f) end
+    for _, path in ipairs(kazrc.get().extensions) do add((kazrc.expand(path):gsub("\\", "/"))) end
+    return out
 end
 
 local function load()
     if list then return list end
     list = {}
-    for _, path in ipairs(kazrc.get().extensions) do
-        local file = kazrc.expand(path)
+    for _, file in ipairs(files()) do
         local name = name_of(file)
         pcall(wezterm.add_to_config_reload_watch_list, file)
         local ok, ext = pcall(dofile, file)

@@ -97,7 +97,8 @@ bind("Settings", { {
 } })
 bind("Settings", require("updates").keys())
 bind("Projects", require("projects").keys())
--- your extensions (~/.config/kazrc/wezterm.lua: extensions = { ... })
+-- your plugins: ~/.config/kazrc/wezterm-plugins/, and extensions = { ... } in
+-- ~/.config/kazrc/wezterm.lua for files kept elsewhere
 for _, e in ipairs(require("extensions").keys()) do
     bind(e.section, e.specs)
 end
