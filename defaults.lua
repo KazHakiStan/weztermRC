@@ -34,6 +34,8 @@ return {
             ["smtvv-taito"] = "smtvv-taito",
             ["persona4-tv"] = "persona4-tv",
             ["cyberpunk-songbird"] = "cyberpunk-songbird",
+            ["expedition-simon"] = "expedition-simon",
+            ["bg3-bhaal"] = "bg3-bhaal",
             ["metaphor-light"] = "metaphor-light*",
             ["silent-hunter"] = "silent-hunter*",
         },
@@ -99,6 +101,22 @@ return {
             atomic_heart = { -- polymer drop
                 frames = { "nf:md_water_outline", "nf:md_water" }, hold = 3, rest = "nf:md_water",
                 words = { "Polymerizing", "Kollektiv-syncing", "Neuro-linking" },
+            },
+            expedition = { -- Gommage: a flower falls apart into petals, then blooms again
+                frames = { "✿", "✿", "❀", "❁", "✾", "⁘", "∴", "·", "·" }, hold = 2, rest = "✿",
+                words = { "Parrying", "Free-aiming", "Overcharging", "Stance-shifting", "Foretelling",
+                    "Stain-weaving", "Bestial-wheeling", "Gommage-defying", "Monolith-climbing",
+                    "Chroma-gathering", "Lumina-learning", "Esquie-riding", "Nevron-hunting",
+                    "Gestral-sparring", "For those who come after" },
+            },
+            bg3 = { -- the dice tumble d4 to d12 and land on a d20
+                frames = { "nf:md_dice_d4_outline", "nf:md_dice_d6_outline", "nf:md_dice_d8_outline",
+                    "nf:md_dice_d10_outline", "nf:md_dice_d12_outline", "nf:md_dice_d20_outline",
+                    "nf:md_dice_d20", "nf:md_dice_d20", "nf:md_dice_d20", "nf:md_dice_d20" },
+                hold = 1, rest = "nf:md_dice_d20",
+                words = { "Rolling initiative", "Rolling a nat 20", "Long-resting", "Resisting the Urge",
+                    "Eldritch-blasting", "Shoving off cliffs", "Wildshaping", "Speaking with dead",
+                    "Underdark-delving", "Netherbrain-defying" },
             },
         },
         dir_max = 30, -- visible characters of the directory on the right

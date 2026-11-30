@@ -265,6 +265,53 @@ M.themes = {
             g_6 = "#7f6f6e", g_7 = "#5e4f4f", bg = "#161010", bg_active = "#291f1f", line_nr = "#b7a5a5",
         },
     }),
+    -- Clair Obscur: Expedition 33, Simon under the eclipse: the arc's amber
+    -- gold and white-hot core, the blade's teal glint (assets/expedition-simon.png,
+    -- assets/src/picture.py)
+    ["expedition-simon"] = ashen_like({
+        pics          = "expedition-simon", -- blurred: expedition-simon-glass (kazrc themes.lua glass)
+        bg_opacity    = 0.5,
+        align         = "Center", -- he stands under the middle of the arc
+        accent        = "#d99a45", -- the arc's amber gold
+        accent_bright = "#ffe2a8", -- its light
+        glow          = "#fff4d6", -- the white-hot core
+        smolder       = "#e07a2c", -- the arc's orange edge
+        blue          = "#5f9f94", -- the blade's teal glint
+        cursor        = "#ffe2a8",
+        selection     = "#4a3014", -- dark amber
+        split         = "#6e4a1e",
+        active_tab    = "#fff4d6",
+        shimmer       = { "#d99a45", "#fffbea" }, -- the arc flaring white
+        -- ashen's grays tinted toward the amber (same OKLab lightness, chroma 0.02);
+        -- shared with nvim's palette (g_*)
+        grays = {
+            g_1 = "#eee3d7", g_2 = "#ded3c7", g_3 = "#bcb2a7", g_4 = "#afa59a", g_5 = "#9c9287",
+            g_6 = "#7b7167", g_7 = "#5a5247", bg = "#181108", bg_active = "#282118", line_nr = "#b2a89d",
+        },
+    }),
+    -- Baldur's Gate 3, the Temple of Bhaal: blood red, the braziers' fire,
+    -- a shaft of cold light (assets/bg3-bhaal.png, assets/src/picture.py)
+    ["bg3-bhaal"] = ashen_like({
+        pics          = "bg3-bhaal", -- blurred: bg3-bhaal-glass (kazrc themes.lua glass)
+        bg_opacity    = 0.8,      -- a very dark picture
+        align         = "Center", -- the skull above the altar, in the middle
+        accent        = "#e0434f", -- blood red, lit
+        accent_bright = "#f07a72",
+        glow          = "#f9c582", -- the braziers' fire
+        smolder       = "#e88a3a", -- flame orange
+        blue          = "#9fbfb4", -- the cold shaft of light
+        cursor        = "#f9c582",
+        selection     = "#4a1418", -- dried blood
+        split         = "#721d1a",
+        active_tab    = "#f9c582",
+        shimmer       = { "#e0434f", "#f9c582" }, -- blood catching the firelight
+        -- ashen's grays tinted toward the blood red (same OKLab lightness, chroma 0.02);
+        -- shared with nvim's palette (g_*)
+        grays = {
+            g_1 = "#f2e0df", g_2 = "#e2d0cf", g_3 = "#c1afaf", g_4 = "#b4a3a2", g_5 = "#a0908f",
+            g_6 = "#7f6f6e", g_7 = "#5e4f4e", bg = "#1a0f0e", bg_active = "#2b1e1e", line_nr = "#b7a6a5",
+        },
+    }),
     -- LEGACY: gruvbox dark over a Silent Hunter 5 screenshot. To move into kazRC
     -- as a user theme (the test case for custom themes) and leave the defaults.
     ["silent-hunter"] = {
