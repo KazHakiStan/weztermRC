@@ -36,6 +36,7 @@ return {
             ["cyberpunk-songbird"] = "cyberpunk-songbird",
             ["expedition-simon"] = "expedition-simon",
             ["bg3-bhaal"] = "bg3-bhaal",
+            ["bg3-shar"] = "bg3-shar",
             ["metaphor-light"] = "metaphor-light*",
             ["silent-hunter"] = "silent-hunter*",
         },

@@ -2,6 +2,7 @@
 
     python picture.py SRC OUT_DIR NAME [--width=1920] [--damp=0.4] [--knee=0.55]
                       [--blur=0.002] [--opacity=0.45] [--kw=#hex] [--str=#hex]
+                      [--deblock=0.9]
 
 writes NAME.png, NAME-glass.png and a *-preview.png of each (mock code on top,
 at --opacity, the theme's bg_opacity; keywords in --kw, strings in --str):
@@ -10,6 +11,9 @@ at --opacity, the theme's bg_opacity; keywords in --kw, strings in --str):
   glass  the clean picture lightly blurred (--blur, a fraction of the width)
          like macOS window vibrancy: richer colour, a little lift, grain
 --width resizes first (keeps the aspect); 0 keeps the size.
+--deblock is for small, compressed sources enlarged by --width (as demifiend's
+--upscale): a blur of that radius smooths the JPEG blocks before the resize,
+then the result is sharpened again.
 """
 import os, sys
 import numpy as np
@@ -24,12 +28,17 @@ KNEE = float(opts.get("knee", 0.55))
 BLUR = float(opts.get("blur", 0.002))
 OPACITY = float(opts.get("opacity", 0.45))
 KW, STR = opts.get("kw", "#4a9fe0"), opts.get("str", "#a4cef9")
+DEBLOCK = float(opts.get("deblock", 0))
 os.makedirs(out, exist_ok=True)
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
 img = Image.open(src).convert("RGB")
+if DEBLOCK:
+    img = img.filter(ImageFilter.GaussianBlur(DEBLOCK))
 if WIDTH and img.width != WIDTH:
     img = img.resize((WIDTH, round(img.height * WIDTH / img.width)), Image.LANCZOS)
+if DEBLOCK:
+    img = img.filter(ImageFilter.UnsharpMask(radius=2.5, percent=60, threshold=2))
 W, H = img.size
 
 
