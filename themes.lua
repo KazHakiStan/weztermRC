@@ -336,6 +336,30 @@ M.themes = {
             g_6 = "#75717d", g_7 = "#55515d", bg = "#14101a", bg_active = "#24202a", line_nr = "#aca7b5",
         },
     }),
+    -- NieR:Automata, 2B and 9S over the amusement park at dusk: sunset peach,
+    -- YoRHa's beige, the fireworks' pink, a dusk blue (assets/nier-automata.png,
+    -- assets/src/picture.py)
+    ["nier-automata"] = ashen_like({
+        pics          = "nier-automata", -- blurred: nier-automata-glass (kazrc themes.lua glass)
+        bg_opacity    = 0.45,     -- a bright, busy picture
+        align         = "Center",
+        accent        = "#e0a878", -- sunset peach
+        accent_bright = "#f0c8a0",
+        glow          = "#e8dcb8", -- YoRHa's beige
+        smolder       = "#e8c07a", -- the lanterns
+        blue          = "#9aa3c0", -- dusk blue
+        cursor        = "#e8dcb8",
+        selection     = "#3e3a30", -- YoRHa's dark sepia
+        split         = "#5a5444",
+        active_tab    = "#e8dcb8",
+        shimmer       = { "#e0a878", "#fff6e6" }, -- dusk flaring into a firework
+        -- ashen's grays tinted toward the peach (same OKLab lightness, chroma 0.02);
+        -- shared with nvim's palette (g_*)
+        grays = {
+            g_1 = "#f0e3d8", g_2 = "#dfd3c8", g_3 = "#beb2a8", g_4 = "#b1a59b", g_5 = "#9e9288",
+            g_6 = "#7c7168", g_7 = "#5c5148", bg = "#191009", bg_active = "#292018", line_nr = "#b4a89e",
+        },
+    }),
     -- LEGACY: gruvbox dark over a Silent Hunter 5 screenshot. To move into kazRC
     -- as a user theme (the test case for custom themes) and leave the defaults.
     ["silent-hunter"] = {

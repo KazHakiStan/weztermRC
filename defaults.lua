@@ -37,6 +37,7 @@ return {
             ["expedition-simon"] = "expedition-simon",
             ["bg3-bhaal"] = "bg3-bhaal",
             ["bg3-shar"] = "bg3-shar",
+            ["nier-automata"] = "nier-automata",
             ["metaphor-light"] = "metaphor-light*",
             ["silent-hunter"] = "silent-hunter*",
         },
@@ -118,6 +119,12 @@ return {
                 words = { "Rolling initiative", "Rolling a nat 20", "Long-resting", "Resisting the Urge",
                     "Eldritch-blasting", "Shoving off cliffs", "Wildshaping", "Speaking with dead",
                     "Underdark-delving", "Netherbrain-defying" },
+            },
+            nier = { -- a Pod charging, in YoRHa's square UI
+                frames = { "▢", "▣", "■", "▣" }, hold = 2, rest = "▣",
+                words = { "Glory to Mankind", "Hacking", "Pod-firing", "Perfect-evading", "Plug-in chipping",
+                    "Uploading to the Bunker", "Machine-slaying", "Self-destructing", "Collecting endings",
+                    "Fishing with Pod" },
             },
         },
         dir_max = 30, -- visible characters of the directory on the right

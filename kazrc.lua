@@ -19,7 +19,7 @@ M.themes_file = join(M.dir, "themes.lua")
 -- Shared with nvim through ~/.config/kazrc/themes.lua (neovimRC writes the
 -- same template; keep these defaults in step with its kazrc.lua).
 local THEME_DEFAULTS = {
-    order = { "ashen", "aegis-lavender", "aegis-gold", "demifiend", "atomic-heart", "illusive-man", "smtvv-taito", "persona4-tv", "cyberpunk-songbird", "expedition-simon", "bg3-bhaal", "bg3-shar", "metaphor-light", "silent-hunter" },
+    order = { "ashen", "aegis-lavender", "aegis-gold", "demifiend", "atomic-heart", "illusive-man", "smtvv-taito", "persona4-tv", "cyberpunk-songbird", "expedition-simon", "bg3-bhaal", "bg3-shar", "nier-automata", "metaphor-light", "silent-hunter" },
     default = "ashen",
     -- short names by colour: :T mint = :T demifiend. Themes that share one form
     -- a group: :T blue / LEADER t ask which, LEADER [ ] go through the group
@@ -36,6 +36,7 @@ local THEME_DEFAULTS = {
         ["expedition-simon"] = "gold",
         ["bg3-bhaal"] = "crimson",
         ["bg3-shar"] = "violet",
+        ["nier-automata"] = "peach",
         ["metaphor-light"] = "light",
         ["silent-hunter"] = "gruvbox",
     },
@@ -51,6 +52,7 @@ local THEME_DEFAULTS = {
         ["expedition-simon"] = false,
         ["bg3-bhaal"] = true,
         ["bg3-shar"] = true,
+        ["nier-automata"] = false,
     },
 }
 local THEMES_TEMPLATE = table.concat({
@@ -59,7 +61,7 @@ local THEMES_TEMPLATE = table.concat({
     "-- save, nvim on the next start.",
     "return {",
     "--     -- the order of LEADER t (WezTerm) and :T (nvim) lists",
-    '--     order = { "ashen", "aegis-lavender", "aegis-gold", "demifiend", "atomic-heart", "illusive-man", "smtvv-taito", "persona4-tv", "cyberpunk-songbird", "expedition-simon", "bg3-bhaal", "bg3-shar", "metaphor-light", "silent-hunter" },',
+    '--     order = { "ashen", "aegis-lavender", "aegis-gold", "demifiend", "atomic-heart", "illusive-man", "smtvv-taito", "persona4-tv", "cyberpunk-songbird", "expedition-simon", "bg3-bhaal", "bg3-shar", "nier-automata", "metaphor-light", "silent-hunter" },',
     "--     -- the theme before any is chosen",
     '--     default = "ashen",',
     "--     -- short names by colour; themes sharing one form a group (:T blue, LEADER [ ])",
@@ -68,6 +70,7 @@ local THEMES_TEMPLATE = table.concat({
     '--         ["demifiend"] = "mint", ["atomic-heart"] = "crimson", ["illusive-man"] = "blue",',
     '--         ["smtvv-taito"] = "blue", ["persona4-tv"] = "yellow", ["cyberpunk-songbird"] = "red",',
     '--         ["expedition-simon"] = "gold", ["bg3-bhaal"] = "crimson", ["bg3-shar"] = "violet",',
+    '--         ["nier-automata"] = "peach",',
     '--         ["metaphor-light"] = "light", ["silent-hunter"] = "gruvbox",',
     "--     },",
     "--     -- themes with a blurred (-glass) picture, and whether it is on by default;",
@@ -76,6 +79,7 @@ local THEMES_TEMPLATE = table.concat({
     '--         ["demifiend"] = true, ["atomic-heart"] = true, ["illusive-man"] = true,',
     '--         ["smtvv-taito"] = false, ["persona4-tv"] = false, ["cyberpunk-songbird"] = false,',
     '--         ["expedition-simon"] = false, ["bg3-bhaal"] = true, ["bg3-shar"] = true,',
+    '--         ["nier-automata"] = false,',
     "--     },",
     "}",
     "",
