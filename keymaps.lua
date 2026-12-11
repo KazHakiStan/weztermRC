@@ -19,10 +19,12 @@ local function choose_theme(window, pane)
     local choices = {}
     for _, n in ipairs(themes.order) do
         local glass = state_store.glass_on(s, n)
+        local flip = state_store.flip_on(s, n)
         choices[#choices + 1] = {
             id = n,
             label = (n == s.theme and "* " or "  ") .. n .. (aliases[n] and (" (" .. aliases[n] .. ")") or "")
-                .. (glass == nil and "" or (glass and "  · blur" or "  · blur off")),
+                .. (glass == nil and "" or (glass and "  · blur" or "  · blur off"))
+                .. (flip == nil and "" or (flip and "  · light" or "  · light off")),
         }
     end
     window:perform_action(wezterm.action.InputSelector({
@@ -58,6 +60,14 @@ local function toggle_glass(window)
     end
 end
 
+local function toggle_flip(window)
+    if state_store.toggle_flip() then
+        wezterm.reload_configuration()
+    else
+        window:toast_notification("WezTerm", "this theme has no light variant (kazrc themes.lua flip)", nil, 3000)
+    end
+end
+
 -- nvim through your login shell, so its PATH (Homebrew, Scoop) is there
 function M.editor_argv(file)
     if wezterm.target_triple:find("windows") then
@@ -80,6 +90,14 @@ function M.keys()
             desc = "Blur the background picture on/off (themes that have one), synced with nvim",
             action = wezterm.action_callback(function(window, _pane)
                 toggle_glass(window)
+            end),
+        },
+        {
+            mods = "LEADER",
+            key = "f",
+            desc = "Light variant of the theme on/off (themes that have one), synced with nvim",
+            action = wezterm.action_callback(function(window, _pane)
+                toggle_flip(window)
             end),
         },
         {

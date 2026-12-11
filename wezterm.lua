@@ -108,14 +108,14 @@ config.key_tables = keymaps.key_tables()
 -- The shared theme file is watched, so `:Theme x` in nvim re-themes wezterm.
 do
     local state = state_store.current()
-    local t = themes.build(state.theme, state.bg)
+    local t = themes.build(state.theme, state.bg, state.flipped)
     config.colors = t.colors
     config.background = t.background
     wezterm.add_to_config_reload_watch_list(state_store.theme_file)
 
     -- bottom bar: tab names, activity line, cwd + clock
     local tabbar = require("tabbar")
-    tabbar.apply(config, themes.get(state.theme), state)
+    tabbar.apply(config, themes.get(state.theme, state.flipped), state)
     bind("Bar", tabbar.keys())
 end
 

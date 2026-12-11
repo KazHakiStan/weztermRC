@@ -41,10 +41,11 @@ local function ashen_like(a)
         g.g_1,           -- white   (g_1)
     }
     return {
+        spec = a, -- what flip.lua derives the light variant from
         pics = a.pics,
         bg_opacity = a.bg_opacity or 0.4,
         align = a.align,
-        background = "#000000",
+        background = a.base or "#000000",
         -- tab bar / status colors (tabbar.lua)
         ui = {
             bg = g.bg,
@@ -57,14 +58,14 @@ local function ashen_like(a)
             shimmer = a.shimmer, -- { base, highlight }
         },
         colors = {
-            foreground = "#ffffff",
+            foreground = a.foreground or "#ffffff",
             background = g.bg,
 
-            cursor_fg = "#000000",
+            cursor_fg = a.cursor_fg or "#000000",
             cursor_bg = a.cursor,
             cursor_border = a.cursor,
 
-            selection_fg = "#ffffff",
+            selection_fg = a.selection_fg or "#ffffff",
             selection_bg = a.selection,
 
             scrollbar_thumb = g.g_7,
@@ -525,22 +526,39 @@ do
     end
 end
 
-function M.get(theme_name)
-    return M.themes[theme_name] or M.themes[M.default] or M.themes.ashen
+-- flipped: the theme's light variant (flip.lua), derived once per load
+local flipped_themes = {}
+function M.get(theme_name, flipped)
+    local t = M.themes[theme_name] or M.themes[M.default] or M.themes.ashen
+    if flipped and t.spec then
+        flipped_themes[theme_name] = flipped_themes[theme_name] or ashen_like(require("flip").wezterm(t.spec))
+        return flipped_themes[theme_name]
+    end
+    return t
 end
 
 -- background pictures of a theme: the setting, else the theme's own glob;
--- with glass, its blurred version (<glob>-glass) when there is one
-function M.pictures(theme_name, glass)
+-- flipped, its light print (<glob>-light); with glass, the blurred version
+-- (<glob>-glass) when there is one
+function M.pictures(theme_name, glass, flipped)
     local glob = settings.pictures[theme_name] or M.get(theme_name).pics
+    if flipped then return glob .. "-light" end
     if glass and #require("constants").list_pics(glob .. "-glass") > 0 then
         return glob .. "-glass"
     end
     return glob
 end
 
-function M.build(theme_name, bg_file)
-    local t = M.get(theme_name)
+-- a theme in kazrc's `flip` really can flip: an ashen-style palette to derive
+-- from, and a light picture next to the dark one
+function M.can_flip(theme_name)
+    local t = M.themes[theme_name]
+    if not (t and t.spec) then return false end
+    return #require("constants").list_pics(M.pictures(theme_name, false, true)) > 0
+end
+
+function M.build(theme_name, bg_file, flipped)
+    local t = M.get(theme_name, flipped)
     local layers = {
         {
             source = { Color = t.background },

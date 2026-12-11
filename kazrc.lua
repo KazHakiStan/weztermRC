@@ -54,6 +54,12 @@ local THEME_DEFAULTS = {
         ["bg3-shar"] = true,
         ["nier-automata"] = false,
     },
+    -- themes with a light variant (flip.lua derives its colours; the picture is
+    -- <picture>-light), and whether it is on by default; :T flip (nvim) and
+    -- LEADER f (WezTerm) switch it for the current theme
+    flip = {
+        ["bg3-shar"] = false,
+    },
 }
 local THEMES_TEMPLATE = table.concat({
     "-- Themes shared by nvim and WezTerm (neovimRC + weztermRC). Below are the",
@@ -80,6 +86,11 @@ local THEMES_TEMPLATE = table.concat({
     '--         ["smtvv-taito"] = false, ["persona4-tv"] = false, ["cyberpunk-songbird"] = false,',
     '--         ["expedition-simon"] = false, ["bg3-bhaal"] = true, ["bg3-shar"] = true,',
     '--         ["nier-automata"] = false,',
+    "--     },",
+    "--     -- themes with a light variant, and whether it is on by default;",
+    "--     -- :T flip (nvim) and LEADER f (WezTerm) switch it for the current theme",
+    "--     flip = {",
+    '--         ["bg3-shar"] = false,',
     "--     },",
     "}",
     "",

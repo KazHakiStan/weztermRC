@@ -53,6 +53,7 @@ function M.load()
     return {
         theme = legacy[theme] or theme,
         glass = type(shared.glass) == "table" and shared.glass or {},
+        flip = type(shared.flip) == "table" and shared.flip or {},
         idx = idx,
         animate = data.animate ~= false, -- on by default
         activity = data.activity or "full",
@@ -64,6 +65,7 @@ function M.save(state)
     -- keep what nvim keeps there too (clean = its clean mode)
     local shared = read_json(M.theme_file) or {}
     shared.theme, shared.glass = state.theme, state.glass
+    shared.flip = (state.flip and next(state.flip)) and state.flip or nil
     write_json(M.theme_file, shared)
 end
 
@@ -100,6 +102,24 @@ function M.glass_on(s, theme)
     return default
 end
 
+-- flipped (light) variant for a theme: nil if it has none (kazrc themes.lua
+-- flip, and the theme able to: themes.can_flip), else what was switched
+-- (theme.json) or its default
+local flip_reported = {}
+function M.flip_on(s, theme)
+    local default = require("kazrc").themes().flip[theme]
+    if default == nil then return nil end
+    if not require("themes").can_flip(theme) then
+        if not flip_reported[theme] then
+            flip_reported[theme] = true
+            require("kazrc").add_problem("themes.lua flip: `" .. theme .. "` has no light picture or palette")
+        end
+        return nil
+    end
+    if s.flip[theme] ~= nil then return s.flip[theme] end
+    return default
+end
+
 -- resolved view: valid theme name, its pictures and the selected one
 function M.current()
     local themes = require("themes")
@@ -107,7 +127,8 @@ function M.current()
     if not themes.themes[s.theme] then
         s.theme = themes.default
     end
-    local pics = constants.list_pics(themes.pictures(s.theme, M.glass_on(s, s.theme)))
+    s.flipped = M.flip_on(s, s.theme) == true
+    local pics = constants.list_pics(themes.pictures(s.theme, M.glass_on(s, s.theme), s.flipped))
     local i = wrap(s.idx[s.theme] or 1, #pics)
     s.idx[s.theme] = i
     s.pics = pics
@@ -152,6 +173,16 @@ function M.toggle_glass()
     local on = M.glass_on(s, s.theme)
     if on == nil then return false end
     s.glass[s.theme] = not on
+    M.save(s)
+    return true
+end
+
+-- light variant on/off for the current theme; false when it has none
+function M.toggle_flip()
+    local s = M.current()
+    local on = M.flip_on(s, s.theme)
+    if on == nil then return false end
+    s.flip[s.theme] = not on
     M.save(s)
     return true
 end
